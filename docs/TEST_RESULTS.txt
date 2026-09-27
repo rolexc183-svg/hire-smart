@@ -1,0 +1,30 @@
+...................                                                      [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                             Stmts   Miss  Cover   Missing
+--------------------------------------------------------------
+app/__init__.py                      0      0   100%
+app/config.py                       19      0   100%
+app/database.py                     14      0   100%
+app/main.py                         42      0   100%
+app/models.py                      153      0   100%
+app/routers/__init__.py              0      0   100%
+app/routers/admin.py                24      2    92%   20, 23
+app/routers/applications.py        102     17    83%   21, 23-25, 30, 55, 62, 66, 75, 78, 81, 84, 99, 101, 103, 111, 114
+app/routers/auth.py                 36      1    97%   50
+app/routers/jobs.py                 89     20    78%   16, 36, 54-59, 66, 87-95, 102, 107
+app/routers/notifications.py        20      7    65%   19-25
+app/routers/profiles.py             29      2    93%   13, 28
+app/routers/recommendations.py      28      1    96%   21
+app/routers/recruiter.py            43     13    70%   21, 25, 53, 68-77
+app/routers/resumes.py              48      7    85%   20, 32, 44-46, 56, 58
+app/schemas.py                     142      0   100%
+app/security.py                     42      5    88%   24-25, 48-49, 52
+app/services/__init__.py             0      0   100%
+app/services/evaluator.py          137      5    96%   32-33, 81, 106-107
+app/services/notifications.py        6      0   100%
+app/services/resume_parser.py       49      3    94%   43, 61, 68
+--------------------------------------------------------------
+TOTAL                             1023     83    92%
+19 passed in 2.04s

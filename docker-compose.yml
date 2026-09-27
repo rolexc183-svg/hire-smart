@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hire_smart_db
+      POSTGRES_USER: hiresmart
+      POSTGRES_PASSWORD: hiresmart_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hiresmart -d hire_smart_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://hiresmart:hiresmart_password@db:5432/hire_smart_db
+      JWT_SECRET: change-this-to-a-long-random-production-secret
+      FRONTEND_ORIGIN: http://localhost:5173
+      ADMIN_EMAIL: admin@hiresmart.com
+      ADMIN_PASSWORD: Admin123!
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - resume_uploads:/app/uploads
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  resume_uploads:

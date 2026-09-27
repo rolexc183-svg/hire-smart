@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Runtime databases / uploads
+*.db
+backend/uploads/
+backend/test_uploads/
+test_uploads/
+
+# Environment secrets
+.env
+backend/.env
+frontend/.env
+
+# Keep example environment files
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Old / backup frontend copies
+frontend/src copy/
+frontend/Dockerfile copy
+frontend/index copy.html
+frontend/nginx copy.conf
+frontend/package copy.json
+frontend/vite.config copy.js
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Visual QA screenshots (recreated by qa/layout_check.py)
+qa/*.png
