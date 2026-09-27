@@ -267,7 +267,7 @@ export default function JobDetails() {
         </Card>
 
         <Card>
-          <h2>
+          <h2 style={{ marginBottom: '16px' }}>
             {text.applyNow}
           </h2>
 
@@ -280,23 +280,30 @@ export default function JobDetails() {
               {text.uploadResume}
             </Alert>
           ) : (
-            <div className="flex flex-col gap-2 mb-4">
-              <label className="text-sm font-medium text-gray-300">
+            <div style={{ marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <label style={{ fontSize: '14px', color: '#9ca3af', fontWeight: '500' }}>
                 {text.resume}
               </label>
               <select
-                className="w-full rounded-lg bg-[#18181b] border border-gray-700 p-3 text-sm text-gray-200 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 value={resumeId}
-                onChange={event =>
-                  setResumeId(
-                    event.target.value
-                  )
-                }
+                onChange={event => setResumeId(event.target.value)}
+                style={{
+                  width: '100%',
+                  backgroundColor: '#18181b',
+                  color: '#f4f4f5',
+                  border: '1px solid #3f3f46',
+                  borderRadius: '8px',
+                  padding: '10px 12px',
+                  fontSize: '14px',
+                  outline: 'none',
+                  boxSizing: 'border-box'
+                }}
               >
                 {resumes.map(resume => (
                   <option
                     value={resume.resume_id}
                     key={resume.resume_id}
+                    style={{ backgroundColor: '#18181b', color: '#f4f4f5' }}
                   >
                     {resume.file_name}
                   </option>
@@ -305,22 +312,28 @@ export default function JobDetails() {
             </div>
           )}
 
-          <div className="flex flex-col gap-2 mb-6">
-            <label className="text-sm font-medium text-gray-300">
+          <div style={{ marginBottom: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <label style={{ fontSize: '14px', color: '#9ca3af', fontWeight: '500' }}>
               {text.coverLetter}
             </label>
             <textarea
               rows={4}
               value={cover}
-              onChange={event =>
-                setCover(
-                  event.target.value
-                )
-              }
-              placeholder={
-                text.coverPlaceholder
-              }
-              className="w-full rounded-lg bg-[#18181b] border border-gray-700 p-3 text-sm text-gray-200 placeholder-gray-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 resize-none"
+              onChange={event => setCover(event.target.value)}
+              placeholder={text.coverPlaceholder}
+              style={{
+                width: '100%',
+                backgroundColor: '#18181b',
+                color: '#f4f4f5',
+                border: '1px solid #3f3f46',
+                borderRadius: '8px',
+                padding: '12px',
+                fontSize: '14px',
+                outline: 'none',
+                resize: 'none',
+                boxSizing: 'border-box',
+                minHeight: '110px'
+              }}
             />
           </div>
 
