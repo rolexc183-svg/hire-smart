@@ -280,10 +280,12 @@ export default function JobDetails() {
               {text.uploadResume}
             </Alert>
           ) : (
-            <label>
-              {text.resume}
-
+            <div className="flex flex-col gap-2 mb-4">
+              <label className="text-sm font-medium text-gray-300">
+                {text.resume}
+              </label>
               <select
+                className="w-full rounded-lg bg-[#18181b] border border-gray-700 p-3 text-sm text-gray-200 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 value={resumeId}
                 onChange={event =>
                   setResumeId(
@@ -300,14 +302,15 @@ export default function JobDetails() {
                   </option>
                 ))}
               </select>
-            </label>
+            </div>
           )}
 
-          <label>
-            {text.coverLetter}
-
+          <div className="flex flex-col gap-2 mb-6">
+            <label className="text-sm font-medium text-gray-300">
+              {text.coverLetter}
+            </label>
             <textarea
-              rows="7"
+              rows={4}
               value={cover}
               onChange={event =>
                 setCover(
@@ -317,8 +320,9 @@ export default function JobDetails() {
               placeholder={
                 text.coverPlaceholder
               }
+              className="w-full rounded-lg bg-[#18181b] border border-gray-700 p-3 text-sm text-gray-200 placeholder-gray-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 resize-none"
             />
-          </label>
+          </div>
 
           <button
             className="btn primary full"
