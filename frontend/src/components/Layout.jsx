@@ -94,7 +94,10 @@ export default function Layout() {
   }
 
   return (
-    <div className="app-shell">
+    <div 
+      className={`app-shell ${isArabic ? 'rtl' : 'ltr'}`} 
+      dir={isArabic ? 'rtl' : 'ltr'}
+    >
       <div
         className="ambient-background"
         aria-hidden="true"
